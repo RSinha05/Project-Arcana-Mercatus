@@ -1,0 +1,19 @@
+{
+  "_meta": {
+    "source": "data.sec.gov XBRL companyconcept API, fetched via the web_fetch tool in-conversation on 2026-06-21",
+    "note": "Proves the same pattern used for India's screener_in_cache.json works for the US: search the exact URL to get web_fetch permission, fetch it, cache the result. This file does NOT represent meaningful coverage yet -- one company, one concept, three years -- it is a verified proof-of-concept, not a populated dataset. Scaling this is mechanical repetition of the same search-then-fetch step per (CIK, concept) pair, documented in loaders/us_edgar.py.",
+    "entities_covered": ["AAPL"],
+    "concepts_covered": ["Revenues (us-gaap tag, FY2016-2018 only)"],
+    "important_caveat": "Apple's filings switch XBRL tags from 'Revenues' to 'RevenueFromContractWithCustomerExcludingAssessedTax' starting FY2019 (a real ASC-606-era tagging change, not specific to Apple -- many companies made the same switch and any US loader needs to check both tags). A documentation site's example claiming a 'Revenue' (singular) tag returning FY2024 data was checked by fetching it directly and found to be WRONG -- that endpoint 404s. It was not trusted and is not in this cache. The FY2019+ tag was not fetched in this session; this cache stops at FY2018 honestly rather than guess the newer tag's exact values from training-data recall."
+  },
+  "AAPL": {
+    "company_name": "Apple Inc.",
+    "cik": "0000320193",
+    "sector": "Information Technology",
+    "by_year": {
+      "2016": {"revenue_usd": 215639000000, "fy_end": "2016-09-24", "source_form": "10-K", "accn": "0000320193-18-000145"},
+      "2017": {"revenue_usd": 229234000000, "fy_end": "2017-09-30", "source_form": "10-K", "accn": "0000320193-18-000145"},
+      "2018": {"revenue_usd": 265595000000, "fy_end": "2018-09-29", "source_form": "10-K", "accn": "0000320193-18-000145"}
+    }
+  }
+}

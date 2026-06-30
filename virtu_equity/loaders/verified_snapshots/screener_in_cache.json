@@ -1,0 +1,110 @@
+{
+  "_meta": {
+    "source": "screener.in, consolidated figures, fetched via the web_fetch tool in-conversation on 2026-06-19",
+    "note": "The bash sandbox's network allow-list cannot reach screener.in directly (see README.md). This file is the cached RESULT of fetching https://www.screener.in/company/{TICKER}/consolidated/ for 3 tickers by hand in this session -- exactly what an automated scraper would write to disk, just populated manually this once. india_verified_snapshot.py reads this file; it does not fetch anything itself.",
+    "currency": "INR Crores unless noted",
+    "tickers_covered": ["SBIN", "NTPC", "POWERGRID", "ONGC", "COALINDIA", "BPCL"],
+    "tickers_not_yet_covered": [],
+    "caveats": {
+      "SBIN": "Bank -- EBITDA margin and D/E ratio are not meaningful for a bank's balance sheet structure (no comparable EBITDA line; capital structure is deposits/borrowings, not conventional debt) and are intentionally left null rather than forced into a non-financial-company metric.",
+      "market_cap": "Not pulled in this pass -- Screener's default consolidated view gives Profit & Loss / Balance Sheet / Ratios tables but not a historical year-end market cap series; that needs a separate price-history fetch. Left null rather than estimated from PE x EPS at a single point in time, which would only be valid for one year, not the whole series. Attempted via Alpha Vantage/Finnhub -- blocked: both require a self-registered API key, and even with one, this sandbox has no path to call either API (bash network doesn't reach them; web_fetch can't fetch an arbitrary URL with an embedded key that never appeared in a search result). Documented as an open gap, not silently worked around.",
+      "NTPC_ROE": "Screener's Ratios table for NTPC shows ROCE% per year but not ROE% per year (only rolled-up 10/5/3/1-year ROE in the summary panel); per-year ROE left null."
+    }
+  },
+  "SBIN": {
+    "company_name": "State Bank of India",
+    "sector": "Banking",
+    "by_year": {
+      "2015": {"revenue_cr": 207974, "pat_cr": 17832, "eps": 22.76, "roe_pct": 11},
+      "2016": {"revenue_cr": 220633, "pat_cr": 13019, "eps": 15.75, "roe_pct": 7},
+      "2017": {"revenue_cr": 230447, "pat_cr": -97, "eps": 0.30, "roe_pct": 0},
+      "2018": {"revenue_cr": 228970, "pat_cr": -3749, "eps": -5.11, "roe_pct": -2},
+      "2019": {"revenue_cr": 253322, "pat_cr": 3351, "eps": 2.58, "roe_pct": 1},
+      "2020": {"revenue_cr": 269852, "pat_cr": 21140, "eps": 22.15, "roe_pct": 7},
+      "2021": {"revenue_cr": 278115, "pat_cr": 23888, "eps": 25.11, "roe_pct": 9},
+      "2022": {"revenue_cr": 289973, "pat_cr": 37183, "eps": 39.64, "roe_pct": 12},
+      "2023": {"revenue_cr": 350845, "pat_cr": 57750, "eps": 62.35, "roe_pct": 17},
+      "2024": {"revenue_cr": 439189, "pat_cr": 69543, "eps": 75.17, "roe_pct": 17}
+    }
+  },
+  "NTPC": {
+    "company_name": "NTPC Limited",
+    "sector": "Power",
+    "by_year": {
+      "2015": {"revenue_cr": 79957, "pat_cr": 9992,  "eps": 10.09, "ebitda_margin_pct": 22, "roce_pct": 8,  "equity_cr": 8245,  "reserves_cr": 73849,  "borrowings_cr": 102252},
+      "2016": {"revenue_cr": 73396, "pat_cr": 10781, "eps": 10.92, "ebitda_margin_pct": 25, "roce_pct": 7,  "equity_cr": 8245,  "reserves_cr": 83330,  "borrowings_cr": 99424},
+      "2017": {"revenue_cr": 82042, "pat_cr": 10714, "eps": 10.83, "ebitda_margin_pct": 26, "roce_pct": 9,  "equity_cr": 8245,  "reserves_cr": 89593,  "borrowings_cr": 113773},
+      "2018": {"revenue_cr": 88083, "pat_cr": 10502, "eps": 10.66, "ebitda_margin_pct": 26, "roce_pct": 9,  "equity_cr": 8245,  "reserves_cr": 95318,  "borrowings_cr": 130049},
+      "2019": {"revenue_cr": 100287,"pat_cr": 14034, "eps": 13.88, "ebitda_margin_pct": 23, "roce_pct": 7,  "equity_cr": 9895,  "reserves_cr": 101462, "borrowings_cr": 173058},
+      "2020": {"revenue_cr": 109464,"pat_cr": 11902, "eps": 11.72, "ebitda_margin_pct": 29, "roce_pct": 10, "equity_cr": 9895,  "reserves_cr": 108945, "borrowings_cr": 202984},
+      "2021": {"revenue_cr": 111531,"pat_cr": 14969, "eps": 15.09, "ebitda_margin_pct": 31, "roce_pct": 9,  "equity_cr": 9697,  "reserves_cr": 116042, "borrowings_cr": 210208},
+      "2022": {"revenue_cr": 132669,"pat_cr": 16960, "eps": 17.20, "ebitda_margin_pct": 30, "roce_pct": 9,  "equity_cr": 9697,  "reserves_cr": 125677, "borrowings_cr": 210707},
+      "2023": {"revenue_cr": 176207,"pat_cr": 17121, "eps": 17.44, "ebitda_margin_pct": 27, "roce_pct": 10, "equity_cr": 9697,  "reserves_cr": 137326, "borrowings_cr": 222913},
+      "2024": {"revenue_cr": 178525,"pat_cr": 21332, "eps": 21.46, "ebitda_margin_pct": 29, "roce_pct": 10, "equity_cr": 9697,  "reserves_cr": 151013, "borrowings_cr": 237131}
+    }
+  },
+  "POWERGRID": {
+    "company_name": "Power Grid Corporation of India",
+    "sector": "Power",
+    "by_year": {
+      "2015": {"revenue_cr": 17540, "pat_cr": 5046,  "eps": 5.43,  "ebitda_margin_pct": 85, "roce_pct": 8,  "equity_cr": 5232, "reserves_cr": 33207, "borrowings_cr": 96243},
+      "2016": {"revenue_cr": 20652, "pat_cr": 5959,  "eps": 6.41,  "ebitda_margin_pct": 88, "roce_pct": 9,  "equity_cr": 5232, "reserves_cr": 38738, "borrowings_cr": 108545},
+      "2017": {"revenue_cr": 25697, "pat_cr": 7451,  "eps": 8.01,  "ebitda_margin_pct": 87, "roce_pct": 10, "equity_cr": 5232, "reserves_cr": 44634, "borrowings_cr": 118988},
+      "2018": {"revenue_cr": 29954, "pat_cr": 8204,  "eps": 8.82,  "ebitda_margin_pct": 87, "roce_pct": 10, "equity_cr": 5232, "reserves_cr": 49194, "borrowings_cr": 131503},
+      "2019": {"revenue_cr": 35059, "pat_cr": 10034, "eps": 10.79, "ebitda_margin_pct": 77, "roce_pct": 9,  "equity_cr": 5232, "reserves_cr": 53857, "borrowings_cr": 146376},
+      "2020": {"revenue_cr": 37744, "pat_cr": 11059, "eps": 11.89, "ebitda_margin_pct": 87, "roce_pct": 11, "equity_cr": 5232, "reserves_cr": 59464, "borrowings_cr": 148270},
+      "2021": {"revenue_cr": 39640, "pat_cr": 12036, "eps": 12.94, "ebitda_margin_pct": 88, "roce_pct": 12, "equity_cr": 5232, "reserves_cr": 64704, "borrowings_cr": 143232},
+      "2022": {"revenue_cr": 41622, "pat_cr": 16824, "eps": 18.09, "ebitda_margin_pct": 86, "roce_pct": 11, "equity_cr": 6975, "reserves_cr": 69272, "borrowings_cr": 134696},
+      "2023": {"revenue_cr": 45603, "pat_cr": 15420, "eps": 16.58, "ebitda_margin_pct": 87, "roce_pct": 13, "equity_cr": 6975, "reserves_cr": 76051, "borrowings_cr": 128584},
+      "2024": {"revenue_cr": 45843, "pat_cr": 15573, "eps": 16.74, "ebitda_margin_pct": 86, "roce_pct": 13, "equity_cr": 9301, "reserves_cr": 77845, "borrowings_cr": 123516}
+    }
+  },
+  "ONGC": {
+    "company_name": "Oil & Natural Gas Corporation",
+    "sector": "Oil & Gas",
+    "by_year": {
+      "2015": {"revenue_cr": 160923, "pat_cr": 17703, "eps": 14.29, "ebitda_margin_pct": 26, "roce_pct": 13, "equity_cr": 4278, "reserves_cr": 176177, "borrowings_cr": 53944},
+      "2016": {"revenue_cr": 124036, "pat_cr": 13102, "eps": 10.03, "ebitda_margin_pct": 32, "roce_pct": 13, "equity_cr": 4278, "reserves_cr": 193536, "borrowings_cr": 45500},
+      "2017": {"revenue_cr": 282506, "pat_cr": 29169, "eps": 19.03, "ebitda_margin_pct": 19, "roce_pct": 17, "equity_cr": 6417, "reserves_cr": 187969, "borrowings_cr": 80029},
+      "2018": {"revenue_cr": 322706, "pat_cr": 26068, "eps": 17.23, "ebitda_margin_pct": 18, "roce_pct": 14, "equity_cr": 6417, "reserves_cr": 197602, "borrowings_cr": 106550},
+      "2019": {"revenue_cr": 421624, "pat_cr": 33938, "eps": 24.28, "ebitda_margin_pct": 18, "roce_pct": 19, "equity_cr": 6290, "reserves_cr": 210644, "borrowings_cr": 107742},
+      "2020": {"revenue_cr": 396728, "pat_cr": 11456, "eps": 8.59,  "ebitda_margin_pct": 13, "roce_pct": 10, "equity_cr": 6290, "reserves_cr": 198814, "borrowings_cr": 129473},
+      "2021": {"revenue_cr": 303849, "pat_cr": 21360, "eps": 12.96, "ebitda_margin_pct": 16, "roce_pct": 9,  "equity_cr": 6290, "reserves_cr": 214691, "borrowings_cr": 133187},
+      "2022": {"revenue_cr": 491246, "pat_cr": 49294, "eps": 36.19, "ebitda_margin_pct": 16, "roce_pct": 16, "equity_cr": 6290, "reserves_cr": 253213, "borrowings_cr": 121986},
+      "2023": {"revenue_cr": 632291, "pat_cr": 32778, "eps": 28.17, "ebitda_margin_pct": 12, "roce_pct": 14, "equity_cr": 6290, "reserves_cr": 274357, "borrowings_cr": 142255},
+      "2024": {"revenue_cr": 601581, "pat_cr": 55273, "eps": 39.06, "ebitda_margin_pct": 17, "roce_pct": 18, "equity_cr": 6290, "reserves_cr": 332779, "borrowings_cr": 191195}
+    }
+  },
+  "COALINDIA": {
+    "company_name": "Coal India Limited",
+    "sector": "Mining",
+    "by_year": {
+      "2015": {"revenue_cr": 74120, "pat_cr": 13727, "eps": 21.73, "ebitda_margin_pct": 23, "roce_pct": 52, "equity_cr": 6316, "reserves_cr": 34037, "borrowings_cr": 408},
+      "2016": {"revenue_cr": 77861, "pat_cr": 14267, "eps": 22.59, "ebitda_margin_pct": 24, "roce_pct": 57, "equity_cr": 6316, "reserves_cr": 28517, "borrowings_cr": 1199},
+      "2017": {"revenue_cr": 78164, "pat_cr": 9280,  "eps": 14.95, "ebitda_margin_pct": 16, "roce_pct": 46, "equity_cr": 6207, "reserves_cr": 18311, "borrowings_cr": 3014},
+      "2018": {"revenue_cr": 85244, "pat_cr": 7038,  "eps": 11.34, "ebitda_margin_pct": 11, "roce_pct": 45, "equity_cr": 6207, "reserves_cr": 13971, "borrowings_cr": 1538},
+      "2019": {"revenue_cr": 99586, "pat_cr": 17464, "eps": 28.34, "ebitda_margin_pct": 25, "roce_pct": 107,"equity_cr": 6163, "reserves_cr": 20292, "borrowings_cr": 2210},
+      "2020": {"revenue_cr": 96080, "pat_cr": 16700, "eps": 27.12, "ebitda_margin_pct": 22, "roce_pct": 72, "equity_cr": 6163, "reserves_cr": 25994, "borrowings_cr": 6434},
+      "2021": {"revenue_cr": 90026, "pat_cr": 12702, "eps": 20.61, "ebitda_margin_pct": 21, "roce_pct": 46, "equity_cr": 6163, "reserves_cr": 30355, "borrowings_cr": 5884},
+      "2022": {"revenue_cr": 109715,"pat_cr": 17378, "eps": 28.17, "ebitda_margin_pct": 23, "roce_pct": 54, "equity_cr": 6163, "reserves_cr": 36980, "borrowings_cr": 3514},
+      "2023": {"revenue_cr": 138252,"pat_cr": 31723, "eps": 51.54, "ebitda_margin_pct": 32, "roce_pct": 78, "equity_cr": 6163, "reserves_cr": 54680, "borrowings_cr": 4331},
+      "2024": {"revenue_cr": 144762,"pat_cr": 37369, "eps": 60.69, "ebitda_margin_pct": 33, "roce_pct": 64, "equity_cr": 6163, "reserves_cr": 76567, "borrowings_cr": 6523}
+    }
+  },
+  "BPCL": {
+    "company_name": "Bharat Petroleum Corporation Limited",
+    "sector": "Oil & Gas",
+    "by_year": {
+      "2015": {"revenue_cr": 242598, "pat_cr": 5082,  "eps": 11.08, "ebitda_margin_pct": 4, "roce_pct": 17, "equity_cr": 723,  "reserves_cr": 21839, "borrowings_cr": 25492},
+      "2016": {"revenue_cr": 187815, "pat_cr": 8089,  "eps": 18.64, "ebitda_margin_pct": 7, "roce_pct": 25, "equity_cr": 656,  "reserves_cr": 27138, "borrowings_cr": 23388},
+      "2017": {"revenue_cr": 201251, "pat_cr": 9507,  "eps": 20.10, "ebitda_margin_pct": 7, "roce_pct": 24, "equity_cr": 1311, "reserves_cr": 29508, "borrowings_cr": 35725},
+      "2018": {"revenue_cr": 235895, "pat_cr": 9792,  "eps": 20.76, "ebitda_margin_pct": 6, "roce_pct": 21, "equity_cr": 1967, "reserves_cr": 34652, "borrowings_cr": 37659},
+      "2019": {"revenue_cr": 298226, "pat_cr": 8528,  "eps": 17.98, "ebitda_margin_pct": 5, "roce_pct": 18, "equity_cr": 1967, "reserves_cr": 36798, "borrowings_cr": 44839},
+      "2020": {"revenue_cr": 284572, "pat_cr": 3666,  "eps": 7.04,  "ebitda_margin_pct": 3, "roce_pct": 9,  "equity_cr": 1967, "reserves_cr": 34565, "borrowings_cr": 65476},
+      "2021": {"revenue_cr": 230171, "pat_cr": 17320, "eps": 37.26, "ebitda_margin_pct": 9, "roce_pct": 18, "equity_cr": 2093, "reserves_cr": 51462, "borrowings_cr": 54532},
+      "2022": {"revenue_cr": 346791, "pat_cr": 11682, "eps": 26.93, "ebitda_margin_pct": 6, "roce_pct": 16, "equity_cr": 2129, "reserves_cr": 49776, "borrowings_cr": 64534},
+      "2023": {"revenue_cr": 473187, "pat_cr": 2131,  "eps": 4.91,  "ebitda_margin_pct": 2, "roce_pct": 7,  "equity_cr": 2129, "reserves_cr": 51393, "borrowings_cr": 69376},
+      "2024": {"revenue_cr": 448083, "pat_cr": 26859, "eps": 61.91, "ebitda_margin_pct": 10,"roce_pct": 32, "equity_cr": 2136, "reserves_cr": 73499, "borrowings_cr": 54599}
+    }
+  }
+}
